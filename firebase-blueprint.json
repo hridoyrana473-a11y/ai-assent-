@@ -1,0 +1,203 @@
+{
+  "entities": {
+    "AssistantSettings": {
+      "title": "AssistantSettings",
+      "description": "Per-user HRIDOY AI personality, language, and Bengali TTS voice preferences.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Authenticated owner UID."
+        },
+        "assistantName": {
+          "type": "string",
+          "description": "Custom display name for the assistant (1-40 chars)."
+        },
+        "userName": {
+          "type": "string",
+          "description": "Preferred name the assistant uses to greet the user (0-60 chars)."
+        },
+        "personalityMode": {
+          "type": "string",
+          "enum": ["JARVIS", "FRIENDLY", "FORMAL", "CREATIVE", "TECH_EXPERT"],
+          "description": "Active personality preset controlling Gemini system instructions."
+        },
+        "customInstructions": {
+          "type": "string",
+          "description": "Extra user-defined guidance appended to system instructions (0-500 chars)."
+        },
+        "responseLanguage": {
+          "type": "string",
+          "enum": ["BN", "BN_EN", "EN"],
+          "description": "Response language preference: Bengali, Banglish/Mixed, or English."
+        },
+        "voiceGender": {
+          "type": "string",
+          "enum": ["FEMALE", "MALE"],
+          "description": "Preferred Bengali Text-to-Speech voice profile."
+        },
+        "speechRate": {
+          "type": "number",
+          "description": "TTS speaking rate between 0.5 and 2.0."
+        },
+        "speechPitch": {
+          "type": "number",
+          "description": "TTS voice pitch between 0.5 and 2.0."
+        },
+        "autoSpeak": {
+          "type": "boolean",
+          "description": "Whether assistant replies are spoken aloud automatically."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Creation timestamp written with FieldValue.serverTimestamp()."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Last update timestamp written with FieldValue.serverTimestamp()."
+        }
+      },
+      "required": [
+        "userId",
+        "assistantName",
+        "userName",
+        "personalityMode",
+        "customInstructions",
+        "responseLanguage",
+        "voiceGender",
+        "speechRate",
+        "speechPitch",
+        "autoSpeak",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Conversation": {
+      "title": "Conversation",
+      "description": "Chat thread metadata owned by a user.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Authenticated owner UID."
+        },
+        "title": {
+          "type": "string",
+          "description": "Conversation title (1-120 chars)."
+        },
+        "preview": {
+          "type": "string",
+          "description": "Short preview snippet of the latest message (0-240 chars)."
+        },
+        "messageCount": {
+          "type": "integer",
+          "description": "Total number of messages in this thread."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Creation timestamp written with FieldValue.serverTimestamp()."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Last activity timestamp written with FieldValue.serverTimestamp()."
+        }
+      },
+      "required": ["userId", "title", "preview", "messageCount", "createdAt", "updatedAt"]
+    },
+    "ChatMessage": {
+      "title": "ChatMessage",
+      "description": "Individual user or assistant message inside a conversation.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Authenticated owner UID."
+        },
+        "conversationId": {
+          "type": "string",
+          "description": "Parent conversation document ID."
+        },
+        "role": {
+          "type": "string",
+          "enum": ["USER", "MODEL"],
+          "description": "Message sender role."
+        },
+        "text": {
+          "type": "string",
+          "description": "Message content text (1-12000 chars)."
+        },
+        "hasImage": {
+          "type": "boolean",
+          "description": "True if an image was attached when sending this message."
+        },
+        "imageSummary": {
+          "type": "string",
+          "description": "Optional short caption/note about the attached image (0-300 chars)."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Creation timestamp written with FieldValue.serverTimestamp()."
+        }
+      },
+      "required": ["userId", "conversationId", "role", "text", "hasImage", "imageSummary", "createdAt"]
+    },
+    "MemoryItem": {
+      "title": "MemoryItem",
+      "description": "Persistent fact or preference remembered by HRIDOY AI across conversations.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Authenticated owner UID."
+        },
+        "content": {
+          "type": "string",
+          "description": "Memory text (1-400 chars)."
+        },
+        "category": {
+          "type": "string",
+          "enum": ["PREFERENCE", "PERSONAL", "WORK", "GOAL", "OTHER"],
+          "description": "Category tag for organizing user memories."
+        },
+        "pinned": {
+          "type": "boolean",
+          "description": "Whether this memory is pinned to high priority."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Creation timestamp written with FieldValue.serverTimestamp()."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Last update timestamp written with FieldValue.serverTimestamp()."
+        }
+      },
+      "required": ["userId", "content", "category", "pinned", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}/settings/{settingId}": {
+      "schema": { "$ref": "#/entities/AssistantSettings" },
+      "description": "Per-user HRIDOY AI assistant configuration."
+    },
+    "/users/{userId}/conversations/{conversationId}": {
+      "schema": { "$ref": "#/entities/Conversation" },
+      "description": "User's saved chat conversation threads."
+    },
+    "/users/{userId}/conversations/{conversationId}/messages/{messageId}": {
+      "schema": { "$ref": "#/entities/ChatMessage" },
+      "description": "Messages belonging to a specific user conversation."
+    },
+    "/users/{userId}/memories/{memoryId}": {
+      "schema": { "$ref": "#/entities/MemoryItem" },
+      "description": "Long-term personal memories injected into Gemini system context."
+    }
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "name": "HRIDOY AI",
+  "description": "Futuristic Jarvis-inspired personal AI assistant for Bengali users with animated neon-green orb, Bengali voice input & TTS, Gemini AI chat, persistent memory, personality settings, and camera image understanding.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

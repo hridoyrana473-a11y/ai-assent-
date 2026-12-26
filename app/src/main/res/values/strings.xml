@@ -1,0 +1,30 @@
+<resources>
+    <string name="app_name">HRIDOY AI</string>
+    <string name="brand_subtitle">আপনার ব্যক্তিগত এআই সহকারী</string>
+    <string name="sign_in_google">Google দিয়ে সাইন ইন করুন</string>
+    <string name="sign_in_description">আপনার চ্যাট ইতিহাস, মেমরি এবং পছন্দগুলো নিরাপদ রাখতে Google অ্যাকাউন্ট দিয়ে সাইন ইন করুন।</string>
+    <string name="nav_assistant">সহকারী</string>
+    <string name="nav_history">ইতিহাস</string>
+    <string name="nav_memory">মেমরি</string>
+    <string name="nav_settings">সেটিংস</string>
+    <string name="status_online">ONLINE</string>
+    <string name="status_listening">শুনছি...</string>
+    <string name="status_thinking">চিন্তা করছি...</string>
+    <string name="status_speaking">বলছি...</string>
+    <string name="tap_orb_to_speak">কথা বলতে অরবে ট্যাপ করুন</string>
+    <string name="message_hint">বাংলায় বা ইংরেজিতে লিখুন...</string>
+    <string name="send_cd">বার্তা পাঠান</string>
+    <string name="voice_cd">বাংলা ভয়েস ইনপুট</string>
+    <string name="camera_cd">ক্যামেরা দিয়ে ছবি তুলুন</string>
+    <string name="gallery_cd">গ্যালারি থেকে ছবি বাছুন</string>
+    <string name="speak_cd">শুনুন</string>
+    <string name="stop_speak_cd">থামুন</string>
+    <string name="copy_cd">কপি করুন</string>
+    <string name="new_chat">নতুন আলাপ</string>
+    <string name="empty_history_title">কোনো চ্যাট ইতিহাস নেই</string>
+    <string name="empty_history_subtitle">HRIDOY AI এর সাথে কথা শুরু করলে সব আলাপ এখানে সংরক্ষিত থাকবে।</string>
+    <string name="empty_memory_title">মেমরি খালি আছে</string>
+    <string name="empty_memory_subtitle">আপনার পছন্দ, কাজ বা লক্ষ্য যোগ করুন—HRIDOY AI সবসময় তা মনে রাখবে।</string>
+    <string name="add_memory">মেমরি যোগ করুন</string>
+    <string name="sign_out">সাইন আউট</string>
+</resources>
